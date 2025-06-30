@@ -15,6 +15,7 @@ Generate key pairs for secure API authentication:
    openssl genrsa -out key.pem 4096
    openssl rsa -in key.pem -outform PEM -pubout -out public.pem
 
-3. **Publish Public Keys** (for OIDC token endpoint authentication):
-  Share both public keys (ECC and RSA) as a JSON Web Key Set (JWKS) on a verifiable endpoint, or send them to the HighTrust.ID team via a trusted, mutually agreed channel.
+3. **Publish Public Keys**
+  Publish both public keys as JWKS on verifiable endpoint or send them to hightrust
+team using trusted and mutually agreed channel.
 
