@@ -78,3 +78,50 @@ const registerBodyResponse = await registerRes.json();
 Important: Store the Open ID Connect credentials from `registerBodyResponse` permanently in your backend.
 
 
+## Add Client Metadata
+Add metadata to customize your client’s configuration.
+
+```javascript
+const exampleData = {
+  defaultLang: 'en',
+  lang: ['en', 'sv'],
+  values: [{ key: 'organization' }]
+};
+```
+Note: Send this metadata to the appropriate endpoint as specified by the HighTrust.ID team (not detailed in the provided document).
+
+```javascript
+
+### OIDC-Token-Request.md
+```markdown
+# OIDC ID Token Request
+
+After registering your client, use the Open ID Connect credentials to request an ID token using the authorization code flow.
+
+```javascript
+const { Issuer } = require('openid-client');
+const { fromKeyLike } = require('jose');
+
+const base = 'https://auth-dev-megical.com'; // or 'https://auth-prod-megical.com' for production
+const issuer = await Issuer.discover(base);
+
+const webAppClient = new issuer.Client({
+  client_id: '{client_id}', // From registration response
+  token_endpoint_auth_method: 'private_key_jwt',
+  token_endpoint_auth_signing_alg: 'RS256',
+  redirect_uris: ['{redirect_url}'] // Your client backend redirect URL
+});
+
+const loginFinish = async (url, loginData) => {
+  const params = webAppClient.callbackParams(url);
+  const { state, nonce, code, verifier } = loginData;
+  const tokenSet = await webAppClient.callback('{redirect_url}', params, { state, nonce, code, verifier });
+  return tokenSet;
+};
+```
+Notes:
+- Ensure the `client_id` and `redirect_url` match the values provided during client registration.
+- The `loginData` object should contain the `state`, `nonce`, `code`, and `verifier` obtained during the authorization code flow.
+- The `tokenSet` contains the ID token for authenticating users.
+
+
