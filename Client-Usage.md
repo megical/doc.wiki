@@ -66,3 +66,31 @@ return { loginData, redirect }
 }
 ```
 
+## Token request
+Token endpoint request is authenticated using private_key_jwt method using RS256 algorithm.
+Authentication JWT token (client_assertion) must include following parameters:
+    - iss: client_id
+    - exp: 5m
+    - aud: AUTH_ENV_URL/oauth2/token
+    - sub: client_id
+    - jti: uuid
+
+where AUTH_ENV_URL is either test or production url ( https://auth-dev.megical.com or
+https://auth-prod.megical.com ). The client assertion must be signed using RSA key created in the
+registration phase according to this document.
+
+Response to a token request is a signed ID Token, where algorithm is RS256 using 4K RSA key.
+
+**OIDC ID token request**:
+```javascript
+const loginFinish = async (url, loginData) => {
+const params = webAppClient.callbackParams(url)
+const { state, nonce, code_verifier } = loginData
+const tokenSet = await webAppClient.callback(‘redirect_url’, params, {
+state,
+nonce,
+code_verifier
+})
+return tokenSet
+}
+```
