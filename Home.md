@@ -8,4 +8,4 @@ The guide is intended for developers integrating with HighTrust.ID’s OIDC-comp
 ## Table of Contents
 - [Environments](Environments)
 - [Client Registration](Client-Registration)
-- [OIDC ID Token Request](OIDC-Token-Request)
+- [Client Usage](Client-Usage)
