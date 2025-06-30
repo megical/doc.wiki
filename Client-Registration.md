@@ -49,7 +49,7 @@ const createRes = await fetch(`${base}/api/v1/private/client`, {
 
 const createBodyResponse = await createRes.json();
 const { clientToken } = createBodyResponse;
-
+```
 
 ## Register Client
 Use the `clientToken` from the previous step to register your client.
