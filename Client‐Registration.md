@@ -17,6 +17,6 @@ Generate key pairs for secure API authentication:
 
 3. **Publish Public Keys**
 
-Publish both public keys as JWKS on verifiable endpoint or send them to hightrust
+  Publish both public keys as JWKS on verifiable endpoint or send them to hightrust
 team using trusted and mutually agreed channel.
 
