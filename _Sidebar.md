@@ -5,4 +5,4 @@
   - [Fetch clientToken](Client-Registration#fetch-clienttoken)
   - [Register Client](Client-Registration#register-client)
   - [Add Client Metadata](Client-Registration#add-client-metadata)
-- [OIDC ID Token Request](OIDC-Token-Request)
+- [Client Usage](Client-Usage)
