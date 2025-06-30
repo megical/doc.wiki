@@ -20,3 +20,31 @@ Generate key pairs for secure API authentication:
     Publish both public keys as JWKS on verifiable endpoint or send them to hightrust
 team using trusted and mutually agreed channel.
 
+## Fetch clientToken
+Use the ECC private key to sign a JWT and fetch a clientToken, which is required for client registration.
+
+```javascript
+const base = 'https://auth-dev-megical.com'; // or 'https://auth-prod-megical.com' for production
+const pem = process.env.PEM; // Your ECC private key
+const secret = JWK.asKey(pem.replace(/\n/g, '\n'));
+const token = JWT.sign({}, secret, { algorithm: 'ES256', audience: base });
+
+const createBody = {
+  redirectUrls: ['{redirectUrl}'], // Your client backend redirect URL
+  appId: '{app-id}', // Descriptive name of your client backend service
+  clientType: '{client-type}', // 'easyaccessdev' for dev, 'easyaccess' for prod
+  cardtype: 'cwW',
+  audience: '{audience}' // Your client's audience
+};
+
+const createRes = await fetch(`${base}/api/v1/private/client`, {
+  method: 'POST',
+  body: JSON.stringify(createBody),
+  headers: {
+    'Content-Type': 'application/json',
+    Authorization: `Bearer ${token}`
+  }
+});
+
+const createBodyResponse = await createRes.json();
+const { clientToken } = createBodyResponse;
