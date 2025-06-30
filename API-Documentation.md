@@ -1,1 +1,0 @@
-# Hightrust.id API documentation
